@@ -1,13 +1,24 @@
-/* Design tokens & Variáveis :root */
+/* ==========================================================================
+   ÍNDICE
+   1. Variáveis      6. Componentes (btn, card, código)
+   2. Reset          7. Stack e rodapé
+   3. Acessibilidade 8. Páginas internas (cartões, informações)
+   4. Layout         9. Contato
+   5. Cabeçalho      10. Projetos
+   (Início/Hero)     11. Responsivo e movimento reduzido
+   ========================================================================== */
+
+
+/*1. VARIÁVEIS*/
 :root {
-  /* Paleta principal */
+  /* Fundos */
   --color-bg-primary: #0a0a0b;
   --color-bg-secondary: #111114;
   --color-bg-surface: #16161b;
   --color-bg-elevated: #1e1e25;
   --color-bg-glass: rgba(10, 10, 11, 0.78);
 
-  /* Cor de destaque */
+  /* Destaque */
   --color-accent: #c6f36b;
   --color-accent-hover: #d4fa84;
   --color-accent-dim: rgba(198, 243, 107, 0.12);
@@ -20,11 +31,11 @@
   --color-text-muted: #71717a;
   --color-text-inverse: #0a0a0b;
 
-  /* Bordas (sutis, em vez de branco puro) */
+  /* Bordas */
   --color-border: rgba(255, 255, 255, 0.1);
   --color-border-strong: rgba(255, 255, 255, 0.22);
 
-  /* Espaçamentos e geometria */
+  /* Medidas */
   --container-max: 1220px;
   --header-height: 76px;
   --section-py: clamp(4.5rem, 8vw, 7.5rem);
@@ -35,7 +46,7 @@
   --radius-lg: 20px;
   --radius-full: 9999px;
 
-  /* Sombras */
+  /* Sombra */
   --shadow-card: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
 
   /* Transições */
@@ -44,7 +55,8 @@
   --transition-base: 300ms var(--ease-out);
 }
 
-/* Reset */
+
+/* 2. RESET*/
 *,
 *::before,
 *::after {
@@ -112,14 +124,14 @@ button {
   color: var(--color-text-inverse);
 }
 
-/* Foco visível para teclado */
+
+/* 3. ACESSIBILIDADE */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
-/* Acessibilidade */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -145,26 +157,26 @@ button {
   top: 1rem;
 }
 
-/* Container */
+
+/*4. LAYOUT*/
 .container {
   width: min(100% - 2.5rem, var(--container-max));
   margin-inline: auto;
 }
 
-/* ==========================================================================
-   CABEÇALHO E NAVEGAÇÃO
-   ========================================================================== */
+
+/* 5. CABEÇALHO E NAVEGAÇÃO */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
   min-height: var(--header-height);
+  display: flex;
+  align-items: center;
   background-color: var(--color-bg-glass);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--color-border);
-  display: flex;
-  align-items: center;
 }
 
 .header-inner {
@@ -205,7 +217,7 @@ button {
   color: var(--color-accent);
 }
 
-/* Menu mobile escondido no desktop */
+/* Controles do menu mobile (escondidos no desktop) */
 .nav-toggle-input,
 .nav-toggle-btn {
   display: none;
@@ -231,13 +243,11 @@ button {
   color: var(--color-accent);
 }
 
-/* Página atual */
 .nav-link[aria-current="page"] {
   color: var(--color-text-primary);
   background-color: var(--color-bg-elevated);
 }
 
-/* Contato em destaque */
 .nav-cta {
   margin-left: 0.5rem;
   border: 1px solid var(--color-accent-border);
@@ -248,11 +258,10 @@ button {
   background-color: var(--color-accent-dim);
 }
 
-/* ==========================================================================
-   SEÇÃO INFO (PRIMEIRA DOBRA)
-   ========================================================================== */
+
+/* 5b. INÍCIO (HERO)*/
 .info {
-  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1rem, 4vw, 5.1rem);
 }
 
 .info-grid {
@@ -266,6 +275,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  margin-bottom: 1.5rem;
   padding: 0.35rem 0.95rem;
   border-radius: var(--radius-full);
   background-color: var(--color-bg-surface);
@@ -273,7 +283,6 @@ button {
   color: var(--color-accent);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8rem;
-  margin-bottom: 1.5rem;
 }
 
 .badge-dot {
@@ -281,19 +290,12 @@ button {
   height: 8px;
   border-radius: 50%;
   background-color: var(--color-accent);
-  box-shadow: 0 0 0 0 var(--color-accent-glow);
   animation: pulso 2.4s ease-out infinite;
 }
 
-@keyframes pulso {
-  0%   { box-shadow: 0 0 0 0 rgba(198, 243, 107, 0.5); }
-  70%  { box-shadow: 0 0 0 8px rgba(198, 243, 107, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(198, 243, 107, 0); }
-}
-
 .info-subtitle {
-  color: var(--color-text-secondary);
   margin-bottom: 0.5rem;
+  color: var(--color-text-secondary);
 }
 
 .info-subtitle strong {
@@ -301,11 +303,11 @@ button {
 }
 
 .info-title {
+  margin-bottom: 1.5rem;
   font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(2.3rem, 5vw, 3.8rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
-  margin-bottom: 1.5rem;
 }
 
 .info-title span {
@@ -314,22 +316,27 @@ button {
 
 .info-text {
   max-width: 58ch;
-  color: var(--color-text-secondary);
   margin-bottom: 2.25rem;
+  color: var(--color-text-secondary);
 }
 
-.info-actions {
+/* .info-actions1 é a mesma coisa, só com recuo à esquerda */
+.info-actions,
+.info-actions1 {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
-/* Entrada da página: uma única sequência, ao carregar */
+.info-actions1 {
+  margin-left: 1rem;
+}
+
+/* Entrada ao carregar a página */
 .info-content > * {
   animation: entrada 700ms var(--ease-out) both;
 }
 
-.info-content > :nth-child(1) { animation-delay: 0ms; }
 .info-content > :nth-child(2) { animation-delay: 80ms; }
 .info-content > :nth-child(3) { animation-delay: 160ms; }
 .info-content > :nth-child(4) { animation-delay: 240ms; }
@@ -344,18 +351,25 @@ button {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ==========================================================================
-   COMPONENTES (.btn e .card)
-   ========================================================================== */
+@keyframes pulso {
+  0%   { box-shadow: 0 0 0 0 rgba(198, 243, 107, 0.5); }
+  70%  { box-shadow: 0 0 0 8px rgba(198, 243, 107, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(198, 243, 107, 0); }
+}
+
+
+/* 6. COMPONENTES*/
+
+/* Botões */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.85rem 1.6rem;
-  border-radius: var(--radius-full);
-  font-weight: 600;
-  font-size: 0.95rem;
   border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: 0.95rem;
+  font-weight: 600;
   transition: transform var(--transition-fast),
               background-color var(--transition-fast),
               border-color var(--transition-fast);
@@ -381,14 +395,14 @@ button {
   transform: translateY(-2px);
 }
 
-/* Cartão padrão (largura flexível, sem estourar no celular) */
+/* Cartão padrão */
 .card {
+  width: 100%;
+  min-width: 0;
+  padding: 1.75rem;
   background-color: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  width: 100%;
-  min-width: 0;
   transition: border-color var(--transition-base);
 }
 
@@ -396,43 +410,54 @@ button {
   border-color: var(--color-accent-border);
 }
 
-/* Janela de código */
+/* Janela de código (.code-dots1 é a variante com bolinhas maiores) */
 .code-card {
   background-color: var(--color-bg-secondary);
   box-shadow: var(--shadow-card);
 }
 
-.code-dots {
+.code-dots,
+.code-dots1 {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding-bottom: 1rem;
   margin-bottom: 1rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--color-border);
 }
 
-.code-dots span {
+.code-dots span,
+.code-dots1 span {
   width: 13px;
   height: 13px;
   border-radius: 50%;
 }
 
-.code-dots span:nth-child(1) { background-color: #ff5f56; }
-.code-dots span:nth-child(2) { background-color: #ffbd2e; }
-.code-dots span:nth-child(3) { background-color: var(--color-accent); }
+.code-dots1 span {
+  width: 15px;
+  height: 15px;
+}
 
-.code-dots small {
+.code-dots span:nth-child(1),
+.code-dots1 span:nth-child(1) { background-color: #ff5f56; }
+.code-dots span:nth-child(2),
+.code-dots1 span:nth-child(2) { background-color: #ffbd2e; }
+.code-dots span:nth-child(3),
+.code-dots1 span:nth-child(3) { background-color: var(--color-accent); }
+
+.code-dots small,
+.code-dots1 small {
   margin-left: 0.5rem;
   font-family: 'JetBrains Mono', monospace;
   color: var(--color-text-muted);
 }
 
 .code-block {
+  overflow-x: auto;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.88rem;
   line-height: 1.8;
   color: var(--color-text-primary);
-  overflow-x: auto;
   white-space: pre;
 }
 
@@ -456,19 +481,18 @@ button {
   50% { opacity: 0; }
 }
 
-/* ==========================================================================
-   STACK
-   ========================================================================== */
+
+/*  7. STACK E RODAPÉ  */
 .stack {
   padding-bottom: var(--section-py);
 }
 
 .stack-title {
+  margin-bottom: 1rem;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--color-text-secondary);
-  margin-bottom: 1rem;
 }
 
 .chips {
@@ -492,22 +516,19 @@ button {
   color: var(--color-accent);
 }
 
-/* ==========================================================================
-   RODAPÉ
-   ========================================================================== */
 .site-footer {
-  border-top: 1px solid var(--color-border);
   padding-block: 1.5rem;
-  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
   font-size: 0.9rem;
+  color: var(--color-text-muted);
 }
 
 .footer-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  flex-wrap: wrap;
 }
 
 .footer-link {
@@ -518,12 +539,253 @@ button {
   color: var(--color-accent);
 }
 
-/* ==========================================================================
-   RESPONSIVO
-   ========================================================================== */
+/* 8. PÁGINAS INTERNAS (Sobre, Habilidades etc.)*/
+
+.nao-sei,
+.nao-sei2,
+.nao-sei3 {
+  width: min(43rem, 100%);
+  padding: 1.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 80% 20%, rgba(17, 114, 241, 0.575), transparent 55%);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.nao-sei:hover,
+.nao-sei2:hover,
+.nao-sei3:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-accent-border);
+}
+
+.nao-sei2 { margin-left: -22rem; 
+width: min(43rem);
+}
+.nao-sei3 { margin-left: 1rem; }
+
+/* Fundo escuro com sombra (.nao, .nao2 e .nao3 eram idênticos) */
+.nao,
+.nao2,
+.nao3 {
+  background-color: var(--color-bg-secondary);
+  box-shadow: var(--shadow-card);
+}
+
+.Informacoes {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-bottom: 1px solid var(--color-border);
+  background: radial-gradient(circle at 80% 30%, rgba(17, 114, 241, 0.863), transparent 55%);
+}
+
+/*9. CONTATO */
+.contato-tela {
+  background: radial-gradient(circle at 80% 20%, rgba(33, 68, 65, 0.63), transparent 55%);
+}
+
+.contato-box {
+  max-width: 500px;
+  margin: 40px auto;
+}
+
+.contato-box,
+.contato-box input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid #ffffffd7;
+  border-radius: 4px;
+  background-color: #12332e;
+  color: #ffffffd7;
+  box-sizing: border-box;
+}
+
+.contato-box textarea {
+  width: 100%;
+  padding: 10px;
+}
+
+.contato-box button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #25d366;
+  color: #000000d7;
+  cursor: pointer;
+}
+
+.sabemos:hover {
+  transform: translateY(-3px);
+}
+
+
+/*10. PROJETOS */
+
+.projetos {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.projetos-head {
+  max-width: 60ch;
+  margin-bottom: 2.5rem;
+}
+
+.projetos-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.projetos-sub {
+  margin-top: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+/* Grade 3 x 2 */
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent-border);
+}
+
+.project-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--color-bg-elevated);
+}
+
+.project-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.75rem;
+  padding: 1.4rem;
+}
+
+.project-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.project-text {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tags li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+/* Devs + botão ficam sempre colados no fim do card */
+.project-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.project-devs {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+/* Espaços livres para novos projetos */
+.project-card--vazio {
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 340px;
+  padding: 1.5rem;
+  text-align: center;
+  background-color: transparent;
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+}
+
+.project-card--vazio:hover {
+  transform: none;
+  border-color: var(--color-border-strong);
+}
+
+.vazio-mais {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.5rem;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+.vazio-titulo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.vazio-texto {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+
+/*  11. RESPONSIVO E MOVIMENTO REDUZIDO*/
+@media (max-width: 960px) {
+  .projetos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .info-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Remove o recuo negativo que empurrava o cartão para fora da tela */
+  .nao-sei2,
+  .nao-sei3 {
+    margin-left: 0;
   }
 }
 
@@ -535,8 +797,8 @@ button {
     justify-content: center;
     width: 44px;
     height: 44px;
-    border-radius: var(--radius-sm);
     border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
     cursor: pointer;
   }
 
@@ -548,7 +810,7 @@ button {
     height: 2px;
     border-radius: 2px;
     background-color: var(--color-text-primary);
-    transition: transform var(--transition-base), opacity var(--transition-fast);
+    transition: transform var(--transition-base);
   }
 
   .hamburger-lines {
@@ -617,7 +879,16 @@ button {
   }
 }
 
-/* Respeita quem prefere menos movimento */
+@media (max-width: 620px) {
+  .projetos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card--vazio {
+    min-height: 220px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -628,331 +899,5 @@ button {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-}
-
-
-.nao-sei{
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  transition: transform var(--transition-base), border-color var(--transition-base);
-  width: 43rem;
-  background: radial-gradient(circle at 80% 20%, rgba(17, 114, 241, 0.575), transparent 55%);
-  
-}
-
-.nao-sei:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-accent-border);
-}
-
-.nao {
-  background-color: var(--color-bg-secondary);
-  box-shadow: var(--shadow-card);
-}
-.code-dots1 {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--color-border);
-
-}
-
-.code-dots1 span {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-}
-
-.code-dots1 span:nth-child(1) { background-color: #ff5f56; }
-.code-dots1 span:nth-child(2) { background-color: #ffbd2e; }
-.code-dots1 span:nth-child(3) { background-color: var(--color-accent); }
-
-.code-dots1 small {
-  margin-left: left;
-  font-family: 'JetBrains Mono', monospace;
-  color: var(--color-text-muted);
-}
-
-
-.Informacoes {
-  padding-block: clamp(4rem, 8vw, 7rem);
-  border-bottom: 1px solid var(--color-border);
-  background: radial-gradient(circle at 80% 30%, rgba(17, 114, 241, 0.863), transparent 55%);
-}
-
-.nao-sei2{
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  transition: transform var(--transition-base), border-color var(--transition-base);
-  width: 43rem;
-  background: radial-gradient(circle at 80% 20%, rgba(17, 114, 241, 0.575), transparent 55%);
-  margin-left: -22rem;
-}
-
-.nao-sei2:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-accent-border);
-}
-
-.nao2 {
-  background-color: var(--color-bg-secondary);
-  box-shadow: var(--shadow-card);
-}
-
-.nao-sei3{
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  transition: transform var(--transition-base), border-color var(--transition-base);
-  width: 43rem;
-  background: radial-gradient(circle at 80% 20%, rgba(17, 114, 241, 0.575), transparent 55%);
-  margin-left:1rem;
- 
-}
-
-.nao-sei3:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-accent-border);
-}
-
-.nao3 {
-  background-color: var(--color-bg-secondary);
-  box-shadow: var(--shadow-card);
-}
- .info{
-  padding: 5.1rem;
- }
-
- .info-actions1 {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-left: 1rem;
-  
- }
-
- /*contato*/
-
-.contato-tela{
-  background: radial-gradient(circle at 80% 20%, rgba(33, 68, 65, 0.63), transparent 55%);
-}
-
- .contato-box{
-    max-width: 500px;
-    margin: 40px auto;    
-}
-
-.contato-box input,
-.contato-box  {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 12px;
-    background-color: #12332e;
-    color: #ffffffd7;
-    border: 1px solid #ffffffd7;
-    border-radius: 4px;
-    box-sizing: border-box;
-}
-
-.contato-box button{
-    width: 100%;
-    padding: 10px;
-    background-color: #25d366;
-    color: #000000d7;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.contato-box textarea{
-  width: 100%;
-  padding: 10px;
-}
-
-.sabemos:hover{
-    transform: translateY(-3px);
-}
-
-/* Projetos */
-
-/* ==========================================================================
-   PÁGINA DE PROJETOS
-   Carregue DEPOIS do style.css (usa as variáveis e o .btn de lá).
-   ========================================================================== */
-
-.projetos {
-  padding-block: clamp(3rem, 7vw, 5.5rem);
-}
-
-/* Cabeçalho da seção */
-.projetos-head {
-  max-width: 60ch;
-  margin-bottom: 2.5rem;
-}
-
-.projetos-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.projetos-sub {
-  margin-top: 0.75rem;
-  color: var(--color-text-secondary);
-}
-
-/* Grade: 3 colunas x 2 linhas */
-.projetos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-/* Card de projeto */
-.project-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  transition: transform var(--transition-base), border-color var(--transition-base);
-}
-
-.project-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-accent-border);
-}
-
-/* Imagem de capa */
-.project-media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background-color: var(--color-bg-elevated);
-}
-
-.project-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Conteúdo */
-.project-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 0.75rem;
-  padding: 1.4rem;
-}
-
-.project-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.3rem;
-  line-height: 1.2;
-}
-
-.project-text {
-  color: var(--color-text-secondary);
-  font-size: 0.95rem;
-}
-
-/* Tecnologias */
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.project-tags li {
-  padding: 0.2rem 0.7rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border-strong);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--color-text-secondary);
-}
-
-/* Rodapé do card: devs + botão, sempre colados embaixo */
-.project-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.9rem;
-  margin-top: auto;
-  padding-top: 0.5rem;
-}
-
-.project-devs {
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
-}
-
-/* Cards vazios (espaços para novos projetos) */
-.project-card--vazio {
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  min-height: 340px;
-  padding: 1.5rem;
-  text-align: center;
-  background-color: transparent;
-  border-style: dashed;
-  border-color: var(--color-border-strong);
-}
-
-.project-card--vazio:hover {
-  transform: none;
-  border-color: var(--color-border-strong);
-}
-
-.vazio-mais {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 0.5rem;
-  border-radius: 50%;
-  border: 1px dashed var(--color-border-strong);
-  color: var(--color-text-muted);
-  font-size: 1.4rem;
-  line-height: 1;
-}
-
-.vazio-titulo {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-}
-
-.vazio-texto {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-}
-
-/* Responsivo */
-@media (max-width: 960px) {
-  .projetos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 620px) {
-  .projetos-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card--vazio {
-    min-height: 220px;
   }
 }
