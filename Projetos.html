@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projetos de Isaac Yuri: jogos e sites feitos com HTML, CSS, Java e mais.">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>Projetos | Isaac Yuri</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/Hacker anônimo em neon azul.png">
+
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos: o geral primeiro, depois o desta página -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/projetos.css">
+</head>
+<body>
+  <a href="#projetos" class="skip-link">Pular para os projetos</a>
+
+  <!-- Navegação -->
+  <header id="topo" class="site-header" data-site-header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Isaac Yuri - Página inicial">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-text">isaac<span class="brand-accent">.dev</span></span>
+      </a>
+
+      <!-- Controle checkbox do menu mobile -->
+      <input
+        type="checkbox"
+        id="nav-toggle"
+        class="nav-toggle-input"
+        aria-label="Abrir ou fechar menu de navegação"
+        data-nav-checkbox
+      >
+      <label
+        for="nav-toggle"
+        class="nav-toggle-btn"
+        aria-controls="primary-navigation"
+        data-nav-toggle
+      >
+        <span class="hamburger-lines" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </label>
+
+      <nav
+        id="primary-navigation"
+        class="primary-nav"
+        aria-label="Navegação principal"
+        data-nav-menu
+      >
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link" data-nav-link>Início</a>
+          </li>
+          <li class="nav-item">
+            <a href="sobre.html" class="nav-link" data-nav-link>Sobre</a>
+          </li>
+          <li class="nav-item">
+            <a href="Habilidades.html" class="nav-link" data-nav-link>Habilidades</a>
+          </li>
+          <li class="nav-item">
+            <a href="Projetos.html" class="nav-link" aria-current="page" data-nav-link>Projetos</a>
+          </li>
+          <li class="nav-item">
+            <a href="experiencias.html" class="nav-link" data-nav-link>Experiências</a>
+          </li>
+          <li class="nav-item">
+            <a href="contato.html" class="nav-link nav-cta" data-nav-link>Contato</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main>
+    <section id="projetos" class="projetos">
+      <div class="container">
+
+        <div class="projetos-head">
+          <h1 class="projetos-title">Projetos</h1>
+          <p class="projetos-sub">Jogos e sites que eu construí, com link para testar cada um.</p>
+        </div>
+
+
+
+        <div class="projetos-grid">
+
+          <!-- Projeto 1 -->
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/capa-2.png" alt="Capa do jogo Magic Chances, com personagens de várias classes diante de um ceifador" loading="lazy">
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">Magic Chances</h2>
+              <p class="project-text">
+                Um jogo em que você usa a estatística para vencer 19 bosses diferentes, escolhendo a classe certa para cumprir o objetivo.
+              </p>
+              <ul class="project-tags" aria-label="Tipo de projeto">
+                <li>Jogo web</li>
+              </ul>
+              <div class="project-footer">
+                <p class="project-devs">Devs: Isaac Yuri, Samuel Miranda</p>
+                <a href="https://magicchances.netlify.app/" class="btn btn-primary" target="_blank" rel="noopener">Jogar agora</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projetos 2 a 6: espaços livres -->
+          <article class="project-card project-card--vazio">
+            <p class="vazio-mais" aria-hidden="true">+</p>
+            <p class="vazio-titulo">Projeto em breve</p>
+            <p class="vazio-texto">Substitua este card pelo modelo acima.</p>
+          </article>
+
+          <article class="project-card project-card--vazio">
+            <p class="vazio-mais" aria-hidden="true">+</p>
+            <p class="vazio-titulo">Projeto em breve</p>
+            <p class="vazio-texto">Substitua este card pelo modelo acima.</p>
+          </article>
+
+          <article class="project-card project-card--vazio">
+            <p class="vazio-mais" aria-hidden="true">+</p>
+            <p class="vazio-titulo">Projeto em breve</p>
+            <p class="vazio-texto">Substitua este card pelo modelo acima.</p>
+          </article>
+
+          <article class="project-card project-card--vazio">
+            <p class="vazio-mais" aria-hidden="true">+</p>
+            <p class="vazio-titulo">Projeto em breve</p>
+            <p class="vazio-texto">Substitua este card pelo modelo acima.</p>
+          </article>
+
+          <article class="project-card project-card--vazio">
+            <p class="vazio-mais" aria-hidden="true">+</p>
+            <p class="vazio-titulo">Projeto em breve</p>
+            <p class="vazio-texto">Substitua este card pelo modelo acima.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Isaac Yuri</p>
+      <a href="#topo" class="footer-link">Voltar ao topo</a>
+    </div>
+  </footer>
+</body>
+</html>

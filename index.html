@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Isaac</title>
+  <meta name="description" content="Portfólio de Isaac Yuri: projetos, habilidades e experiências em desenvolvimento.">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>Isaac Yuri | Desenvolvedor</title>
 
   <!-- Favicon -->
-  <link rel="icon" href="assets/favicon.svg">
+  <link rel="icon" href="assets/Hacker anônimo em neon azul.png">
 
   <!-- Fontes Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,17 +20,17 @@
 </head>
 <body>
   <!-- Link de acessibilidade para o teclado -->
-  <a href="#home" class="skip-link">Pular para a Home</a>
+  <a href="#home" class="skip-link">Pular para o conteúdo</a>
 
   <!-- Navegação -->
   <header id="topo" class="site-header" data-site-header>
     <div class="container header-inner">
-      <a href="#home" class="brand-logo" aria-label="Nivaldo Junior - Página Inicial">
+      <a href="index.html" class="brand-logo" aria-label="Isaac Yuri - Página inicial">
         <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
-        <span class="brand-text">Jeremias JR<span class="brand-accent">.dev</span></span>
+        <span class="brand-text">isaac<span class="brand-accent">.dev</span></span>
       </a>
 
-      <!-- Controle checkbox invisível -->
+      <!-- Controle checkbox do menu mobile -->
       <input
         type="checkbox"
         id="nav-toggle"
@@ -54,67 +56,97 @@
       >
         <ul class="nav-list">
           <li class="nav-item">
-            <a href="#home" class="nav-link" data-nav-link>Início</a>
+            <a href="index.html" class="nav-link" aria-current="page" data-nav-link>Início</a>
           </li>
           <li class="nav-item">
-            <a href="#sobre" class="nav-link" data-nav-link>Sobre</a>
+            <a href="sobre.html" class="nav-link" data-nav-link>Sobre</a>
           </li>
           <li class="nav-item">
-            <a href="#habilidades" class="nav-link" data-nav-link>Habilidades</a>
+            <a href="Habilidades.html" class="nav-link" data-nav-link>Habilidades</a>
           </li>
           <li class="nav-item">
-            <a href="#projetos" class="nav-link" data-nav-link>Projetos</a>
+            <a href="Projetos.html" class="nav-link" data-nav-link>Projetos</a>
           </li>
           <li class="nav-item">
-            <a href="#experiencia" class="nav-link" data-nav-link>Experiências</a>
+            <a href="experiencias.html" class="nav-link" data-nav-link>Experiências</a>
           </li>
           <li class="nav-item">
-            <a href="#contato" class="nav-link" data-nav-link>Contato</a>
+            <a href="contato.html" class="nav-link nav-cta" data-nav-link>Contato</a>
           </li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Sessão Main -->
+  <!-- Conteúdo principal -->
   <main>
-    <!-- Principais Informações -->
+    <!-- Apresentação -->
     <section id="home" class="info">
       <div class="container info-grid">
-        <!-- Coluna de Apresentação -->
-        <div>
-          <span class="badge">● Disponível para novos projetos</span>
+
+        <!-- Coluna de texto -->
+        <div class="info-content">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Disponível para novos projetos</span>
+
           <p class="info-subtitle">
-            Olá, eu sou <strong>"Nome de vcs"</strong> — Desenvolvedor Full Stack
+            Olá, eu sou <strong>Isaac Yuri</strong>, desenvolvedor Full Stack
           </p>
+
           <h1 class="info-title">
-            "Frase de impacto!" <span>divide a frase</span>
+            Construo, quebro<br>
+            <span>e aprendo de novo.</span>
           </h1>
+
           <p class="info-text">
-           RESPIRAÇÃO DO FÓSFORO ISQUEIRO CABO O FRIO CABO O FRIO <BR>MEU DEUS QUE SENTIMENTOS SENTIMENTAIS SERAM ESSES QUE ESTOU SENTINDO</BR>TENHA UM CORAÇÃO DE UM FUMANTE AS VEIAS DE CAPIROTO PUT* APERTE A MÃO E ATIVE A SUA MIOPIA! <BR>RESPIRAÇÃO DA POKEDEX ESTILO CHAIZARD MINHA PIKA FLAMEJANTEEEEEE</BR>
+            Respiração do fósforo, isqueiro, Cabo Frio, Cabo Frio.<br>
+            Meu Deus, que sentimentos sentimentais serão esses que estou sentindo?<br>
+            Tenha um coração de fumante, as veias de capiroto, put*. Aperte a mão e ative a sua miopia!<br>
+            Respiração da Pokédex, estilo Charizard, minha Pika flamejanteeeeee!
           </p>
 
           <div class="info-actions">
-            <a href="#projetos" class="btn btn-primary">Ver projetos</a>
-            <a href="Habilidades.html" class="btn btn-secondary">HABLIDADES</a>
+            <a href="Projetos.html" class="btn btn-primary">Ver projetos</a>
+            <a href="Habilidades.html" class="btn btn-secondary">Habilidades</a>
           </div>
         </div>
 
-        <!-- Coluna da Direita: Cartão de Código Decorativo -->
+        <!-- Cartão estilo editor de código -->
         <aside class="card code-card" aria-label="Resumo técnico">
           <div class="code-dots">
             <span></span><span></span><span></span>
             <small>developer.config.js</small>
           </div>
-          <pre class="code-block"><code>const desenvolvedor = {
-  nome: "Isaac Yuri",
-  foco: "tentado descobrir",
-  stack: ["HTML5", "CSS3", "Java", "MySQL", "C/C++"],
-  disponivel: Não sei se estou "apenas para meu squad vulgo (killer, jeff)"
-};</code></pre>
+<pre class="code-block"><code><span class="c-kw">const</span> desenvolvedor <span class="c-p">=</span> <span class="c-p">{</span>
+  <span class="c-key">nome</span><span class="c-p">:</span> <span class="c-str">"Isaac Yuri"</span><span class="c-p">,</span>
+  <span class="c-key">foco</span><span class="c-p">:</span> <span class="c-str">"tentando descobrir"</span><span class="c-p">,</span>
+  <span class="c-key">stack</span><span class="c-p">:</span> <span class="c-p">[</span><span class="c-str">"HTML5"</span><span class="c-p">,</span> <span class="c-str">"CSS3"</span><span class="c-p">,</span> <span class="c-str">"Java"</span><span class="c-p">,</span> <span class="c-str">"MySQL"</span><span class="c-p">,</span> <span class="c-str">"C/C++"</span><span class="c-p">]</span><span class="c-p">,</span>
+  <span class="c-key">disponivel</span><span class="c-p">:</span> <span class="c-str">"só para o meu squad (killer, jeff)"</span><span class="c-caret" aria-hidden="true"></span>
+<span class="c-p">}</span><span class="c-p">;</span></code></pre>
         </aside>
       </div>
     </section>
+
+    <!-- Stack -->
+    <section class="stack" aria-labelledby="stack-titulo">
+      <div class="container">
+        <h2 id="stack-titulo" class="stack-title">Com o que eu trabalho</h2>
+        <ul class="chips">
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>Java</li>
+          <li>MySQL</li>
+          <li>C / C++</li>
+        </ul>
+      </div>
+    </section>
   </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Isaac Yuri</p>
+      <a href="#topo" class="footer-link">Voltar ao topo</a>
+    </div>
+  </footer>
 </body>
 </html>
