@@ -1,18 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entre contato</title>
-<!-- Favicon -->
-  <link rel="icon" href="assets/Hacker anônimo em neon azul.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entre em Contato | Meu Portfólio</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contato.css">
 </head>
+
 <body>
     <!-- Link de acessibilidade para o teclado -->
   <a href="#home" class="skip-link">Pular para o conteúdo</a>
@@ -65,20 +62,76 @@
         </ul>
       </nav>
     </div>
-  </header>
+  </header>  
 
-<section id="contato" class="contato-box">
-  <h2 class="titulo">Entre contato</h2>
-  <p class="frase">Preencha os campos abaixo para iniciar uma conversa:</p>
+<div class="contact-page">
 
-  <form id="formContato" >
-    <input type="text" id="nome" placeholder="Seu nome ou empresa">
-    <textarea id="mensagem" rows="4" placeholder="Digite sua mensagem"></textarea>
+    <div class="contact-container">
 
-    <p id="feedbackContato"></p>
+        <section class="contact-info">
 
-    <button type="submit" >Enviar via WhatsApp</button>
-  </form> 
-</section>
+            <span class="contact-tag">CONTATO</span>
+
+            <h1 class="contact-title">
+                Vamos criar algo <span>incrível?</span>
+            </h1>
+
+            <p class="contact-description">
+                Tem alguma ideia, projeto ou oportunidade?
+                Entre em contato comigo! Estou sempre aberto
+                a conhecer novas pessoas e desenvolver
+                projetos interessantes.
+            </p>
+
+            <div class="contact-social">
+
+                <a href="https://github.com/SEU_USUARIO" target="_blank">
+                    GitHub ↗
+                </a>
+
+                <a href="https://linkedin.com/in/SEU_USUARIO" target="_blank">
+                    LinkedIn ↗
+                </a>
+
+                <a href="https://wa.me/55SEUNUMERO" target="_blank">
+                    WhatsApp ↗
+                </a>
+
+            </div>
+        </section>
+
+        <section class="contact-form">
+
+            <h2 class="contact-form-title">Entre em contato</h2>
+
+            <p class="contact-form-description">
+                Preencha os campos abaixo.
+            </p>
+
+            <form id="contactForm">
+
+                <input type="text" id="nome"
+                class="contact-input"
+                placeholder="Seu nome" required>
+
+                <input type="text" id="assunto"
+                class="contact-input"
+                placeholder="Assunto" required>
+
+                <textarea id="mensagem"
+                class="contact-textarea"
+                placeholder="Escreva sua mensagem..."
+                required></textarea>
+
+                <button type="submit" class="contact-submit">
+                    Enviar mensagem →
+                </button>
+
+            </form>
+        </section>
+
+    </div>
+
+</div>
 </body>
 </html>

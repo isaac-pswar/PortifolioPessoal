@@ -1,29 +1,18 @@
-const formContato = document.getElementById("formContato");
-const feedback = document.getElementById("feedbackContato");
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
 
-formContato.addEventListener("submit", (event) => {
-    event.preventDefault();
+    e.preventDefault();
 
-    const nome = document.getElementById("nome").value.trim();
-    const mensagem = document.getElementById("mensagem").value.trim();
+    const nome = document.getElementById("nome").value;
+    const assunto = document.getElementById("assunto").value;
+    const mensagem = document.getElementById("mensagem").value;
 
-    // Validador para verificar se o campo nome está vazio
-    if (nome === "" || mensagem === ""){
-        feedback.textContent = "Ivalido a algum campo em braco.";
-        feedback.style.color = "red";
-        return; // Agora está dentro das chaves
-    }
-    
-    // Formata telefone e mensagem para o WhatsApp
-    const telefone = "5534984206764"; 
-    const textoFormatado = `Olá!`;
-    
-   
-    const urlWhatsapp = `https://api.Whatsapp.com/send/?phone=${telefone}&$text=${encodeURIComponent(textoFormatado)}`;
+    const destino = "SEUEMAIL@EMAIL.COM";
 
-    feedback.textContent = "Redirecionando para o WhatsApp...";
-    feedback.style.color = "green";
+    const corpo =
+    `Nome: ${nome}\n\n${mensagem}`;
 
-    window.open(urlWhatsapp, "_blank");
-    formContato.reset();
+    const link = `mailto:${destino}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+
+    window.location.href = link;
 });

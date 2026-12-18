@@ -559,7 +559,7 @@ button {
   border-color: var(--color-accent-border);
 }
 
-.nao-sei2 { margin-left: -22rem; 
+.nao-sei2 { margin-left: -16rem; 
 width: min(43rem);
 }
 .nao-sei3 { margin-left: 1rem; }
@@ -901,3 +901,5 @@ width: min(43rem);
     transition: none !important;
   }
 }
+
+
